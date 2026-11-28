@@ -59,7 +59,7 @@ export default function SanidadView() {
     setGuardando(true);
     try {
       await registrarEventoSanitario(nuevoEvento);
-      setMensaje("Evento sanitario registrado en la base de datos.");
+      setMensaje("Evento sanitario registrado.");
       setModalAbierto(false);
       setNuevoEvento({
         evento: "",
@@ -199,11 +199,10 @@ export default function SanidadView() {
               key={tipo}
               type="button"
               onClick={() => setFiltroTipo(tipo)}
-              className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-colors ${
-                filtroTipo === tipo
+              className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-colors ${filtroTipo === tipo
                   ? "bg-[#182920] text-[#f1ecdd] border-[#182920]"
                   : "bg-[#f8f5eb] text-[#4a5c4e] border-[#ded7c4] hover:bg-[#e7dfcb]"
-              }`}
+                }`}
             >
               {tipo === "TODOS" ? "Todos" : tipo}
             </button>
@@ -254,13 +253,12 @@ export default function SanidadView() {
             return (
               <div
                 key={ev.id}
-                className={`p-4 rounded-xl border flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-colors ${
-                  isChecked
+                className={`p-4 rounded-xl border flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-colors ${isChecked
                     ? "border-[#182920] ring-2 ring-[#8fb56b]/50 bg-[#f8f5eb]"
                     : completado
-                    ? "bg-[#f8f5eb]/60 border-[#ded7c4] opacity-80"
-                    : "bg-[#f8f5eb] border-[#8fb56b]/40 shadow-sm"
-                }`}
+                      ? "bg-[#f8f5eb]/60 border-[#ded7c4] opacity-80"
+                      : "bg-[#f8f5eb] border-[#8fb56b]/40 shadow-sm"
+                  }`}
               >
                 <div className="flex items-start gap-3">
                   {puedeGestionarSanidad && (
@@ -288,13 +286,12 @@ export default function SanidadView() {
 
                 <div className="flex items-center gap-2 self-end md:self-center flex-wrap">
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase border ${
-                      completado
+                    className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase border ${completado
                         ? "bg-emerald-100 text-emerald-800 border-emerald-300"
                         : ev.prioridad === "Urgente"
-                        ? "bg-red-100 text-red-800 border-red-300"
-                        : "bg-amber-100 text-amber-800 border-amber-300"
-                    }`}
+                          ? "bg-red-100 text-red-800 border-red-300"
+                          : "bg-amber-100 text-amber-800 border-amber-300"
+                      }`}
                   >
                     {completado ? "✓ Completado" : ev.estado || "Pendiente"}
                   </span>
