@@ -431,7 +431,7 @@ export default function SanidadView() {
                   disabled={guardando}
                   className="px-5 py-2 rounded-xl bg-[#182920] text-[#f1ecdd] font-bold hover:bg-[#284835]"
                 >
-                  {guardando ? "Guardando..." : "Guardar en Base de Datos"}
+                  {guardando ? "Guardando..." : "Guardar"}
                 </button>
               </div>
             </form>
